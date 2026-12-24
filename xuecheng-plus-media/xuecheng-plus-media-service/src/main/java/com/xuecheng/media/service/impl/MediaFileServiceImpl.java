@@ -157,18 +157,14 @@ public class MediaFileServiceImpl implements MediaFileService {
             return null;
         }
     }
-
     @Override
     public UploadFileResultDto uploadFile(Long companyId, UploadFileParamsDto uploadFileParamsDto, String localFilePath,String objectName) {
-
         //文件名
         String filename = uploadFileParamsDto.getFilename();
         //先得到扩展名
         String extension = filename.substring(filename.lastIndexOf("."));
-
         //得到mimeType
         String mimeType = getMimeType(extension);
-
         //子目录
         String defaultFolderPath = getDefaultFolderPath();
         //文件的md5值

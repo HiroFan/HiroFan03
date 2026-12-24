@@ -37,9 +37,7 @@ public class MediaFilesController {
  public PageResult<MediaFiles> list(PageParams pageParams, @RequestBody QueryMediaParamsDto queryMediaParamsDto){
   Long companyId = 1232141425L;
   return mediaFileService.queryMediaFiels(companyId,pageParams,queryMediaParamsDto);
-
  }
-
  @ApiOperation("上传图片")
  @RequestMapping(value = "/upload/coursefile",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 public UploadFileResultDto upload(@RequestPart("filedata")MultipartFile filedata,
@@ -56,7 +54,7 @@ public UploadFileResultDto upload(@RequestPart("filedata")MultipartFile filedata
      //创建一个临时文件
      File tempFile = File.createTempFile("minio", ".temp");
      filedata.transferTo(tempFile);
-     Long companyId = 1232141425L;
+     Long companyId = 1314520L;
     //文件路径
      String localFilePath = tempFile.getAbsolutePath();
 
